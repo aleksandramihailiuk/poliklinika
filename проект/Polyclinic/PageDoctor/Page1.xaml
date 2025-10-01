@@ -1,0 +1,14 @@
+﻿<Page x:Class="Polyclinic.PageDoctor.Page1"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Title="Add Patient" Height="300" Width="400">
+    <StackPanel>
+        <Label>Фамилия:</Label>
+        <TextBox Text="{Binding NewPatient.LastName}" Height="25" />
+
+        <Label>Имя:</Label>
+        <TextBox Text="{Binding NewPatient.FirstName}" Height="25" />
+        <Button Content="Сохранить" Command="{Binding SavePatientCommand}" FontSize="16" Padding="15,5" Margin="10" Background="LightBlue" Click="BtnBack_Click" HorizontalAlignment="Center" Width="400" VerticalAlignment="Top" />
+        <Button Content="Отмена" Command="{Binding CancelCommand}" FontSize="16" Padding="15,5" Margin="10" Background="LightBlue" HorizontalAlignment="Center" Click="Button_Click" Width="400" VerticalAlignment="Bottom"/>
+    </StackPanel>
+</Page>

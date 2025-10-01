@@ -1,0 +1,28 @@
+﻿<Page x:Class="Polyclinic.PageDoctor.PageMyPatients"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Мои пациенты" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Мои пациенты" FontSize="28" FontWeight="Bold" Foreground="DarkBlue" HorizontalAlignment="Center" Margin="10"/>
+
+        <DataGrid x:Name="DgPatients" Grid.Row="1" Margin="10" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Пациент" Binding="{Binding Пациент}" Width="200"/>
+                <DataGridTextColumn Header="Диагноз" Binding="{Binding Диагноз}" Width="150"/>
+                <DataGridTextColumn Header="Дата начала" Binding="{Binding ДатаНачала}" Width="100"/>
+                <DataGridCheckBoxColumn Header="Амбулаторно" Binding="{Binding Амбулаторно}" Width="80"/>
+                <DataGridTextColumn Header="Срок нетрудоспособности" Binding="{Binding Срок}" Width="120"/>
+                <DataGridCheckBoxColumn Header="Диспансер" Binding="{Binding Диспансер}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="2" Content="Назад" FontSize="16" Padding="15,5" Margin="10" Background="LightBlue" Click="BtnBack_Click" HorizontalAlignment="Left"/>
+        <Button Grid.Row="2" Content="Добавить пациента" Command="{Binding AddPatientCommand}" FontSize="16" Padding="15,5" Margin="10" Background="LightBlue" HorizontalAlignment="Right" Click="Button_Click"/>
+    </Grid>
+</Page>
